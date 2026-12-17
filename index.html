@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Career Mentor | Hotel Management Career Form</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#071a3a; color:#14213d; }
+  main { max-width:560px; margin:0 auto; padding:20px 14px 36px; }
+  .card { background:#fff; border-radius:18px; padding:24px 20px; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+  .brand { color:#b8860b; font-weight:700; letter-spacing:.08em; font-size:13px; text-transform:uppercase; }
+  h1 { margin:8px 0 8px; font-size:28px; line-height:1.15; color:#071a3a; }
+  p { margin:0 0 18px; color:#445; line-height:1.5; }
+  label { display:block; font-weight:700; margin:16px 0 6px; }
+  input, select { width:100%; padding:13px 12px; border:1.5px solid #c9d2e3; border-radius:10px; font-size:16px; background:#fff; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .choice { border:1.5px solid #c9d2e3; border-radius:12px; padding:13px; margin-top:10px; display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+  .choice input { width:auto; margin-top:3px; }
+  .consent { display:flex; gap:10px; align-items:flex-start; font-weight:400; line-height:1.45; }
+  .consent input { width:auto; margin-top:3px; }
+  button { width:100%; margin-top:22px; padding:15px; border:0; border-radius:12px; background:#f5a400; color:#071a3a; font-size:17px; font-weight:800; cursor:pointer; }
+  .small { font-size:13px; color:#667; margin-top:12px; }
+  .error { display:none; background:#fff1f1; color:#9b111e; border:1px solid #f0b4b8; padding:11px; border-radius:10px; margin-top:14px; }
+  @media (max-width:480px){ .row{grid-template-columns:1fr;} h1{font-size:24px;} }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="brand">Global Career Mentor</div>
+    <h1>Hotel Management ke baad India ya Abroad career?</h1>
+    <p>12th ya UG ke baad Hotel / Hospitality Management padhne ka plan hai to ye short form bharo. Hamari team counselling ke liye contact karegi.</p>
+    <form id="leadForm" novalidate>
+      <label for="name">Poora naam</label>
+      <input id="name" name="name" autocomplete="name" required placeholder="Apna real naam likho">
+
+      <label for="mobile">Mobile / WhatsApp number</label>
+      <input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="10 digit number">
+
+      <div class="row">
+        <div>
+          <label for="city">City</label>
+          <input id="city" name="city" required placeholder="Lucknow">
+        </div>
+        <div>
+          <label for="state">State</label>
+          <input id="state" name="state" required placeholder="Uttar Pradesh">
+        </div>
+      </div>
+
+      <label for="status">Abhi aap kya kar rahe ho?</label>
+      <select id="status" name="status" required>
+        <option value="">Select karo</option>
+        <option>12th appearing</option>
+        <option>12th pass</option>
+        <option>Graduate</option>
+        <option>Working professional</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="educationYear">Last education ka year</label>
+          <input id="educationYear" name="educationYear" inputmode="numeric" maxlength="4" required placeholder="2026">
+        </div>
+        <div>
+          <label for="age">Age</label>
+          <input id="age" name="age" inputmode="numeric" maxlength="2" required placeholder="21">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="height">Approx Height</label>
+          <input id="height" name="height" required>
+        </div>
+        <div>
+          <label for="weight">Approx Weight</label>
+          <input id="weight" name="weight" required>
+        </div>
+      </div>
+
+      <label>Kis program mein interest hai?</label>
+      <label class="choice"><input type="radio" name="program" value="A - Guaranteed International Placement Program (GIPP)" required><span><strong>A. Guaranteed International Placement Program (GIPP)</strong><br>Abroad placement interest</span></label>
+      <label class="choice"><input type="radio" name="program" value="B - Domestic Placement Program"><span><strong>B. Domestic Placement Program</strong><br>India placement interest</span></label>
+
+      <label class="consent"><input id="consent" type="checkbox" required><span>Main Global Career Mentor ko call aur WhatsApp par counselling ke liye contact karne ki permission deta/deti hoon.</span></label>
+
+      <div class="error" id="error"></div>
+      <button type="submit">WhatsApp par form bhejo</button>
+      <div class="small">Form submit karne par WhatsApp khulega. Wahan Send dabana hai, tabhi lead ham tak pahunchegi.</div>
+    </form>
+  </section>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  const source = params.get('utm_source') || 'direct';
+  const medium = params.get('utm_medium') || 'form';
+  const campaign = params.get('utm_campaign') || 'gcm_lead_machine';
+  // Source candidate ko nahi dikhega. Backend CRM judne par source, medium aur campaign peeche save honge.
+  const form = document.getElementById('leadForm');
+  const errorBox = document.getElementById('error');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    let mobile = document.getElementById('mobile').value.replace(/\D/g, '');
+    if (mobile.length === 12 && mobile.startsWith('91')) mobile = mobile.slice(2);
+    const city = document.getElementById('city').value.trim();
+    const state = document.getElementById('state').value.trim();
+    const status = document.getElementById('status').value;
+    const educationYear = document.getElementById('educationYear').value.trim();
+    const age = document.getElementById('age').value.trim();
+    const height = document.getElementById('height').value.trim();
+    const weight = document.getElementById('weight').value.trim();
+    const program = (document.querySelector('input[name="program"]:checked') || {}).value || '';
+    const consent = document.getElementById('consent').checked;
+
+    let error = '';
+    if (name.length < 3) error = 'Poora real naam likho.';
+    else if (!/^[6-9]\d{9}$/.test(mobile)) error = 'Sahi 10 digit mobile / WhatsApp number likho.';
+    else if (!city || !state) error = 'City aur state dono likho.';
+    else if (!status) error = 'Current status select karo.';
+    else if (!/^(19|20)\d{2}$/.test(educationYear)) error = 'Last education ka sahi year likho, jaise 2026.';
+    else if (!/^\d{1,2}$/.test(age) || Number(age) < 15 || Number(age) > 60) error = 'Sahi age likho.';
+    else if (!height) error = 'Height likho.';
+    else if (!weight) error = 'Approx Weight likho.';
+    else if (!program) error = 'Program interest select karo.';
+    else if (!consent) error = 'Contact permission par tick karo.';
+
+    if (error) {
+      errorBox.textContent = error;
+      errorBox.style.display = 'block';
+      return;
+    }
+    errorBox.style.display = 'none';
+
+    const lines = [
+      'Hi Global Career Mentor,',
+      'I am interested to know more about:',
+      'A. Guaranteed International Placement Program (GIPP), for abroad placement',
+      'B. Domestic Placement Program, for India placement',
+      'My selected program: ' + program,
+      '',
+      'Please find my required details below. I request a callback from your Mentor team to guide me.',
+      'Name: ' + name,
+      'Mobile/WhatsApp: ' + mobile,
+      'City: ' + city,
+      'State: ' + state,
+      'Last Education with Year: ' + status + ', ' + educationYear,
+      'Age: ' + age,
+      'Approx Height: ' + height,
+      'Approx Weight: ' + weight,
+      'Consent: Yes, you may call and WhatsApp me.'
+    ];
+    const url = 'https://wa.me/919250916915?text=' + encodeURIComponent(lines.join('\n'));
+    window.location.href = url;
+  });
+</script>
+</body>
+</html>
