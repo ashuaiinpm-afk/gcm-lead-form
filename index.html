@@ -22,6 +22,11 @@
   button { width:100%; margin-top:22px; padding:15px; border:0; border-radius:12px; background:#f5a400; color:#071a3a; font-size:17px; font-weight:800; cursor:pointer; }
   .small { font-size:13px; color:#667; margin-top:12px; }
   .error { display:none; background:#fff1f1; color:#9b111e; border:1px solid #f0b4b8; padding:11px; border-radius:10px; margin-top:14px; }
+  .tagline { color:#b8860b; font-weight:700; font-size:14px; margin:-4px 0 14px; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 6px; }
+  .tiles figure { margin:0; border-radius:12px; overflow:hidden; position:relative; }
+  .tiles img { width:100%; height:110px; object-fit:cover; display:block; }
+  .tiles figcaption { position:absolute; left:0; right:0; bottom:0; padding:14px 10px 7px; color:#fff; font-weight:800; font-size:14px; background:linear-gradient(transparent, rgba(7,26,58,.88)); }
   @media (max-width:480px){ .row{grid-template-columns:1fr;} h1{font-size:24px;} }
 </style>
 </head>
@@ -29,8 +34,17 @@
 <main>
   <section class="card">
     <div class="brand">Global Career Mentor</div>
+    <div class="tagline">Guiding You to Global Opportunities</div>
     <h1>Hotel Management ke baad India ya Abroad career?</h1>
     <p>12th ya UG ke baad Hotel / Hospitality Management padhne ka plan hai to ye short form bharo. Hamari team counselling ke liye contact karegi.</p>
+      <div class="tiles">
+        <figure><img src="images/hospitality.jpg" alt="Hospitality"><figcaption>Hospitality</figcaption></figure>
+        <figure><img src="images/aviation.jpg" alt="Aviation"><figcaption>Aviation</figcaption></figure>
+        <figure><img src="images/cruise-line.jpg" alt="Cruise Line"><figcaption>Cruise Line</figcaption></figure>
+        <figure><img src="images/fine-dining.jpg" alt="Fine Dining"><figcaption>Fine Dining</figcaption></figure>
+        <figure><img src="images/qsr.jpg" alt="QSR"><figcaption>QSR</figcaption></figure>
+        <figure><img src="images/high-end-retail.jpg" alt="High End Retail"><figcaption>High End Retail</figcaption></figure>
+      </div>
     <form id="leadForm" novalidate>
       <label for="name">Poora naam</label>
       <input id="name" name="name" autocomplete="name" required placeholder="Apna real naam likho">
