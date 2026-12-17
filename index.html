@@ -35,8 +35,12 @@
   <section class="card">
     <div class="brand">Global Career Mentor</div>
     <div class="tagline">Guiding You to Global Opportunities</div>
-    <h1>Hotel Management ke baad India ya Abroad career?</h1>
-    <p>12th ya UG ke baad Hotel / Hospitality Management padhne ka plan hai to ye short form bharo. Hamari team counselling ke liye contact karegi.</p>
+    <h1>Build Your Career in India or Abroad After Hotel Management</h1>
+    <p>Planning to study Hotel or Hospitality Management after 12th or graduation? Fill this short form and our Mentor team will contact you for counselling.</p>
+    <form id="leadForm" novalidate>
+      <label>Which program are you interested in?</label>
+      <label class="choice"><input type="radio" name="program" value="A - Guaranteed International Placement Program (GIPP)" required><span><strong>A. Guaranteed International Placement Program (GIPP)</strong><br>Abroad placement interest</span></label>
+      <label class="choice"><input type="radio" name="program" value="B - Domestic Placement Program"><span><strong>B. Domestic Placement Program</strong><br>India placement interest</span></label>
       <div class="tiles">
         <figure><img src="images/hospitality.jpg" alt="Hospitality"><figcaption>Hospitality</figcaption></figure>
         <figure><img src="images/aviation.jpg" alt="Aviation"><figcaption>Aviation</figcaption></figure>
@@ -45,27 +49,26 @@
         <figure><img src="images/qsr.jpg" alt="QSR"><figcaption>QSR</figcaption></figure>
         <figure><img src="images/high-end-retail.jpg" alt="High End Retail"><figcaption>High End Retail</figcaption></figure>
       </div>
-    <form id="leadForm" novalidate>
-      <label for="name">Poora naam</label>
-      <input id="name" name="name" autocomplete="name" required placeholder="Apna real naam likho">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required placeholder="Enter your real name">
 
       <label for="mobile">Mobile / WhatsApp number</label>
-      <input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="10 digit number">
+      <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="Enter 10 digit number">
 
       <div class="row">
         <div>
           <label for="city">City</label>
-          <input id="city" name="city" required placeholder="Lucknow">
+          <input type="text" id="city" name="city" autocomplete="address-level2" required placeholder="Lucknow">
         </div>
         <div>
           <label for="state">State</label>
-          <input id="state" name="state" required placeholder="Uttar Pradesh">
+          <input type="text" id="state" name="state" autocomplete="address-level1" required placeholder="Uttar Pradesh">
         </div>
       </div>
 
-      <label for="status">Abhi aap kya kar rahe ho?</label>
+      <label for="status">What is your current status?</label>
       <select id="status" name="status" required>
-        <option value="">Select karo</option>
+        <option value="">Select one</option>
         <option>12th appearing</option>
         <option>12th pass</option>
         <option>Graduate</option>
@@ -74,35 +77,32 @@
 
       <div class="row">
         <div>
-          <label for="educationYear">Last education ka year</label>
-          <input id="educationYear" name="educationYear" inputmode="numeric" maxlength="4" required placeholder="2026">
+          <label for="educationYear">Year of Last Education</label>
+          <input type="text" id="educationYear" name="educationYear" inputmode="numeric" maxlength="4" required placeholder="2026">
         </div>
         <div>
           <label for="age">Age</label>
-          <input id="age" name="age" inputmode="numeric" maxlength="2" required placeholder="21">
+          <input type="text" id="age" name="age" inputmode="numeric" maxlength="2" required placeholder="21">
         </div>
       </div>
 
       <div class="row">
         <div>
           <label for="height">Approx Height</label>
-          <input id="height" name="height" required>
+          <input type="text" id="height" name="height" autocomplete="off" required>
         </div>
         <div>
           <label for="weight">Approx Weight</label>
-          <input id="weight" name="weight" required>
+          <input type="text" id="weight" name="weight" autocomplete="off" required>
         </div>
       </div>
 
-      <label>Kis program mein interest hai?</label>
-      <label class="choice"><input type="radio" name="program" value="A - Guaranteed International Placement Program (GIPP)" required><span><strong>A. Guaranteed International Placement Program (GIPP)</strong><br>Abroad placement interest</span></label>
-      <label class="choice"><input type="radio" name="program" value="B - Domestic Placement Program"><span><strong>B. Domestic Placement Program</strong><br>India placement interest</span></label>
 
-      <label class="consent"><input id="consent" type="checkbox" required><span>Main Global Career Mentor ko call aur WhatsApp par counselling ke liye contact karne ki permission deta/deti hoon.</span></label>
+      <label class="consent"><input id="consent" type="checkbox" required><span>I give Global Career Mentor permission to contact me by call and WhatsApp for counselling.</span></label>
 
       <div class="error" id="error"></div>
-      <button type="submit">WhatsApp par form bhejo</button>
-      <div class="small">Form submit karne par WhatsApp khulega. Wahan Send dabana hai, tabhi lead ham tak pahunchegi.</div>
+      <button type="submit">Send Form on WhatsApp</button>
+      <div class="small">After you submit, WhatsApp will open. Please press Send there so your enquiry reaches us.</div>
     </form>
   </section>
 </main>
@@ -131,16 +131,16 @@
     const consent = document.getElementById('consent').checked;
 
     let error = '';
-    if (name.length < 3) error = 'Poora real naam likho.';
-    else if (!/^[6-9]\d{9}$/.test(mobile)) error = 'Sahi 10 digit mobile / WhatsApp number likho.';
-    else if (!city || !state) error = 'City aur state dono likho.';
-    else if (!status) error = 'Current status select karo.';
-    else if (!/^(19|20)\d{2}$/.test(educationYear)) error = 'Last education ka sahi year likho, jaise 2026.';
-    else if (!/^\d{1,2}$/.test(age) || Number(age) < 15 || Number(age) > 60) error = 'Sahi age likho.';
-    else if (!height) error = 'Height likho.';
-    else if (!weight) error = 'Approx Weight likho.';
-    else if (!program) error = 'Program interest select karo.';
-    else if (!consent) error = 'Contact permission par tick karo.';
+    if (name.length < 3) error = 'Please enter your full real name.';
+    else if (!/^[6-9]\d{9}$/.test(mobile)) error = 'Please enter a correct 10 digit mobile or WhatsApp number.';
+    else if (!city || !state) error = 'Please enter both city and state.';
+    else if (!status) error = 'Please select your current status.';
+    else if (!/^(19|20)\d{2}$/.test(educationYear)) error = 'Please enter the correct year of your last education, for example 2026.';
+    else if (!/^\d{1,2}$/.test(age) || Number(age) < 15 || Number(age) > 60) error = 'Please enter your correct age.';
+    else if (!height) error = 'Please enter your Approx Height.';
+    else if (!weight) error = 'Please enter your Approx Weight.';
+    else if (!program) error = 'Please select a program.';
+    else if (!consent) error = 'Please tick the contact permission box.';
 
     if (error) {
       errorBox.textContent = error;
