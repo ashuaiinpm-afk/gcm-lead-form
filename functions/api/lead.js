@@ -13,6 +13,13 @@ async function sendWhatsAppAcknowledgment(env, lead, urn) {
   return {sent:res.ok, status:res.status};
 }
 
+async function sendWhatsAppLeadAlert(env, lead, urn) {
+  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.ADMIN_WHATSAPP_NUMBER) return {sent:false};
+  const values=[urn,lead.name,lead.mobile,`${lead.city}, ${lead.state}`,`${lead.status}, ${lead.educationYear}`,lead.age,`${lead.height} / ${lead.weight}`,lead.program,lead.source];
+  const res=await fetch(`https://graph.facebook.com/v21.0/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`,{method:'POST',headers:{'authorization':`Bearer ${env.WHATSAPP_TOKEN}`,'content-type':'application/json'},body:JSON.stringify({messaging_product:'whatsapp',to:String(env.ADMIN_WHATSAPP_NUMBER).replace(/\D/g,''),type:'template',template:{name:env.WHATSAPP_ALERT_TEMPLATE_NAME||'gcm_new_lead_alert',language:{code:env.WHATSAPP_TEMPLATE_LANGUAGE||'en'},components:[{type:'body',parameters:values.map(text=>({type:'text',text:String(text)}))}]}})});
+  return {sent:res.ok,status:res.status};
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const json = (obj, status=200) => new Response(JSON.stringify(obj), {status, headers:{'content-type':'application/json'}});
@@ -53,6 +60,7 @@ export async function onRequestPost(context) {
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .bind(urn,monthTag,leadDate,lead.name,lead.mobile,lead.city,lead.state,lead.status,lead.educationYear,lead.age,lead.height,lead.weight,lead.program,lead.source,lead.medium,lead.campaign,new Date().toISOString()).run();
       const whatsapp = await sendWhatsAppAcknowledgment(env, lead, urn);
+      await sendWhatsAppLeadAlert(env, lead, urn);
       return json({ok:true, urn, monthTag, duplicate:false, whatsappSent:whatsapp.sent});
     } catch(e) {
       const again = await env.DB.prepare('SELECT urn, month_tag FROM leads WHERE mobile=?').bind(lead.mobile).first();
