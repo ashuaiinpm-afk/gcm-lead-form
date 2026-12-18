@@ -9,7 +9,7 @@
   body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#071a3a; color:#14213d; }
   main { max-width:560px; margin:0 auto; padding:20px 14px 36px; }
   .card { background:#fff; border-radius:18px; padding:24px 20px; box-shadow:0 18px 50px rgba(0,0,0,.35); }
-  .brand { color:#b8860b; font-weight:700; letter-spacing:.08em; font-size:13px; text-transform:uppercase; }
+  .brand { color:#b8860b; font-weight:800; letter-spacing:.06em; font-size:22px; text-transform:uppercase; margin-bottom:10px; }
   h1 { margin:8px 0 8px; font-size:28px; line-height:1.15; color:#071a3a; }
   p { margin:0 0 18px; color:#445; line-height:1.5; }
   label { display:block; font-weight:700; margin:16px 0 6px; }
@@ -25,7 +25,9 @@
   .tagline { display:inline-block; background:#071a3a; color:#ffd34d; font-weight:800; font-size:16px; letter-spacing:.02em; padding:8px 14px; border-radius:999px; margin:2px 0 16px; }
   .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 6px; }
   .tiles figure { margin:0; border-radius:12px; overflow:hidden; position:relative; }
-  .tiles img { width:100%; height:110px; object-fit:cover; display:block; }
+  .tiles img { width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 22%; display:block; }
+  input::placeholder { color:#9aa5b8; opacity:1; }
+  .program-note { color:#c2410c; font-weight:700; }
   .tiles figcaption { position:absolute; left:0; right:0; bottom:0; padding:14px 10px 7px; color:#fff; font-weight:800; font-size:14px; background:linear-gradient(transparent, rgba(7,26,58,.88)); }
   @media (max-width:480px){ .row{grid-template-columns:1fr;} h1{font-size:24px;} }
 </style>
@@ -35,12 +37,12 @@
   <section class="card">
     <div class="brand">Global Career Mentor</div>
     <div class="tagline">Guiding You to Global Opportunities</div>
-    <h1>Build Your Career in India or Abroad After Hotel Management</h1>
-    <p>Planning to study Hotel or Hospitality Management after 12th or graduation? Fill this short form and our Mentor team will contact you for counselling.</p>
+    <h1>Build Your Career in India or Abroad with Hospitality Management</h1>
+    <p>Are you planning to study Hotel Management or Hospitality Management after Class 12 or graduation? Fill in this short form, and our Mentor team will contact you for counselling and assist you in choosing the best placement program to suit your profile.</p>
     <form id="leadForm" novalidate>
       <label>Which program are you interested in?</label>
-      <label class="choice"><input type="radio" name="program" value="A - Guaranteed International Placement Program (GIPP)" required><span><strong>A. Guaranteed International Placement Program (GIPP)</strong><br>Abroad placement interest</span></label>
-      <label class="choice"><input type="radio" name="program" value="B - Domestic Placement Program"><span><strong>B. Domestic Placement Program</strong><br>India placement interest</span></label>
+      <label class="choice"><input type="radio" name="program" value="A - Guaranteed International Placement Program (GIPP)" required><span><strong>A. Guaranteed International Placement Program (GIPP)</strong><br><span class="program-note">For placement abroad</span></span></label>
+      <label class="choice"><input type="radio" name="program" value="B - Domestic Placement Program"><span><strong>B. Domestic Placement Program</strong><br><span class="program-note">For placement in India</span></span></label>
       <div class="tiles">
         <figure><img src="images/hospitality.jpg" alt="Hospitality"><figcaption>Hospitality</figcaption></figure>
         <figure><img src="images/aviation.jpg" alt="Aviation"><figcaption>Aviation</figcaption></figure>
@@ -50,19 +52,19 @@
         <figure><img src="images/high-end-retail.jpg" alt="High End Retail"><figcaption>High End Retail</figcaption></figure>
       </div>
       <label for="name">Full Name</label>
-      <input type="text" id="name" name="name" autocomplete="name" required placeholder="Enter your real name">
+      <input type="text" id="name" name="name" autocomplete="name" required placeholder="Name as per 10th marksheet">
 
       <label for="mobile">Mobile / WhatsApp number</label>
-      <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="Enter 10 digit number">
+      <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="10-digit mobile number">
 
       <div class="row">
         <div>
           <label for="city">City</label>
-          <input type="text" id="city" name="city" autocomplete="address-level2" required placeholder="Lucknow">
+          <input type="text" id="city" name="city" autocomplete="address-level2" required placeholder="Your city">
         </div>
         <div>
           <label for="state">State</label>
-          <input type="text" id="state" name="state" autocomplete="address-level1" required placeholder="Uttar Pradesh">
+          <input type="text" id="state" name="state" autocomplete="address-level1" required placeholder="Your state">
         </div>
       </div>
 
@@ -72,28 +74,29 @@
         <option>12th appearing</option>
         <option>12th pass</option>
         <option>Graduate</option>
+        <option>Postgraduate</option>
         <option>Working professional</option>
       </select>
 
       <div class="row">
         <div>
           <label for="educationYear">Year of Last Education</label>
-          <input type="text" id="educationYear" name="educationYear" inputmode="numeric" maxlength="4" required placeholder="2026">
+          <input type="text" id="educationYear" name="educationYear" inputmode="numeric" maxlength="4" required placeholder="YYYY">
         </div>
         <div>
           <label for="age">Age</label>
-          <input type="text" id="age" name="age" inputmode="numeric" maxlength="2" required placeholder="21">
+          <input type="text" id="age" name="age" inputmode="numeric" maxlength="2" required placeholder="YY">
         </div>
       </div>
 
       <div class="row">
         <div>
           <label for="height">Approx Height</label>
-          <input type="text" id="height" name="height" autocomplete="off" required>
+          <input type="text" id="height" name="height" autocomplete="off" required placeholder="Enter approx height">
         </div>
         <div>
           <label for="weight">Approx Weight</label>
-          <input type="text" id="weight" name="weight" autocomplete="off" required>
+          <input type="text" id="weight" name="weight" autocomplete="off" required placeholder="Enter approx weight">
         </div>
       </div>
 
@@ -135,7 +138,7 @@
     else if (!/^[6-9]\d{9}$/.test(mobile)) error = 'Please enter a correct 10 digit mobile or WhatsApp number.';
     else if (!city || !state) error = 'Please enter both city and state.';
     else if (!status) error = 'Please select your current status.';
-    else if (!/^(19|20)\d{2}$/.test(educationYear)) error = 'Please enter the correct year of your last education, for example 2026.';
+    else if (!/^(19|20)\d{2}$/.test(educationYear)) error = 'Please enter the correct year of your last education, in YYYY format.';
     else if (!/^\d{1,2}$/.test(age) || Number(age) < 15 || Number(age) > 60) error = 'Please enter your correct age.';
     else if (!height) error = 'Please enter your Approx Height.';
     else if (!weight) error = 'Please enter your Approx Weight.';
@@ -150,22 +153,27 @@
     errorBox.style.display = 'none';
 
     const lines = [
-      'Hi Global Career Mentor,',
-      'I am interested to know more about:',
-      'A. Guaranteed International Placement Program (GIPP), for abroad placement',
-      'B. Domestic Placement Program, for India placement',
-      'My selected program: ' + program,
+      'Hi *Global Career Mentor*,',
       '',
-      'Please find my required details below. I request a callback from your Mentor team to guide me.',
-      'Name: ' + name,
-      'Mobile/WhatsApp: ' + mobile,
-      'City: ' + city,
-      'State: ' + state,
-      'Last Education with Year: ' + status + ', ' + educationYear,
-      'Age: ' + age,
-      'Approx Height: ' + height,
-      'Approx Weight: ' + weight,
-      'Consent: Yes, you may call and WhatsApp me.'
+      'I am interested to know more about:',
+      '',
+      '*A. Guaranteed International Placement Program (GIPP)*, for placement abroad',
+      '*B. Domestic Placement Program*, for placement in India',
+      '',
+      '*My selected program:* ' + program,
+      '',
+      'Please find my details below. I request a callback from your Mentor team to guide me.',
+      '',
+      '*Name:* ' + name,
+      '*Mobile/WhatsApp:* ' + mobile,
+      '*City:* ' + city,
+      '*State:* ' + state,
+      '*Last Education with Year:* ' + status + ', ' + educationYear,
+      '*Age:* ' + age,
+      '*Approx Height:* ' + height,
+      '*Approx Weight:* ' + weight,
+      '',
+      '*Consent:* Yes, you may call and WhatsApp me.'
     ];
     const url = 'https://wa.me/919250916915?text=' + encodeURIComponent(lines.join('\n'));
     window.location.href = url;
