@@ -107,8 +107,8 @@
 
       <div class="error" id="error"></div>
       <div class="success" id="success"></div>
-      <button type="submit">Submit via WhatsApp</button>
-      <div class="small">Press Send on WhatsApp to register your inquiry and receive your unique registration number.</div>
+      <button type="submit">Submit Inquiry</button>
+      <div class="small">Submit this form to register your inquiry and receive your unique registration number.</div>
     </form>
   </section>
 </main>
@@ -194,13 +194,13 @@
       errorBox.textContent = 'Your inquiry could not be registered yet. Please try again in a moment.';
       errorBox.style.display = 'block';
       button.disabled = false;
-      button.textContent = 'Submit via WhatsApp';
+      button.textContent = 'Submit Inquiry';
       return;
     }
     lines.splice(2, 0, '*Unique Registration Number:* ' + registration.urn, '');
     const url = 'https://wa.me/919250916915?text=' + encodeURIComponent(lines.join('\n'));
     const success = document.getElementById('success');
-    success.innerHTML = '<strong>Congratulations, ' + name + '!</strong><br>Your inquiry has been registered successfully.<br><span class="urn">' + registration.urn + '</span><br>Please save your Unique Registration Number for all future communication. A dedicated Mentor will connect with you within the next 24 working hours.<br><strong>Best Wishes - FLY HIGH</strong><br>Global Career Mentor<br><br><a href="' + url + '" style="display:block;text-align:center;background:#1faa55;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:10px;">Continue to WhatsApp</a>';
+    success.innerHTML = '<strong>Congratulations, ' + name + '!</strong><br>Your inquiry has been registered successfully.<br><span class="urn">' + registration.urn + '</span><br>Please save your Unique Registration Number for all future communication. A dedicated Mentor will connect with you within the next 24 working hours.<br><strong>Best Wishes - FLY HIGH</strong><br>Global Career Mentor';
     success.style.display = 'block';
     button.style.display = 'none';
     success.scrollIntoView({behavior:'smooth', block:'center'});

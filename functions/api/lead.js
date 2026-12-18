@@ -1,4 +1,18 @@
 
+async function sendWhatsAppAcknowledgment(env, lead, urn) {
+  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.WHATSAPP_TEMPLATE_NAME) return {sent:false, reason:'not_configured'};
+  const res = await fetch(`https://graph.facebook.com/v21.0/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    method:'POST',
+    headers:{'authorization':`Bearer ${env.WHATSAPP_TOKEN}`,'content-type':'application/json'},
+    body: JSON.stringify({
+      messaging_product:'whatsapp', to:'91'+lead.mobile, type:'template',
+      template:{name:env.WHATSAPP_TEMPLATE_NAME, language:{code:env.WHATSAPP_TEMPLATE_LANGUAGE||'en'},
+        components:[{type:'body', parameters:[{type:'text',text:lead.name},{type:'text',text:urn}]}]}
+    })
+  });
+  return {sent:res.ok, status:res.status};
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const json = (obj, status=200) => new Response(JSON.stringify(obj), {status, headers:{'content-type':'application/json'}});
@@ -38,7 +52,8 @@ export async function onRequestPost(context) {
       await env.DB.prepare(`INSERT INTO leads (urn,month_tag,lead_date,name,mobile,city,state,status,education_year,age,height,weight,program,source,medium,campaign,created_at)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .bind(urn,monthTag,leadDate,lead.name,lead.mobile,lead.city,lead.state,lead.status,lead.educationYear,lead.age,lead.height,lead.weight,lead.program,lead.source,lead.medium,lead.campaign,new Date().toISOString()).run();
-      return json({ok:true, urn, monthTag, duplicate:false});
+      const whatsapp = await sendWhatsAppAcknowledgment(env, lead, urn);
+      return json({ok:true, urn, monthTag, duplicate:false, whatsappSent:whatsapp.sent});
     } catch(e) {
       const again = await env.DB.prepare('SELECT urn, month_tag FROM leads WHERE mobile=?').bind(lead.mobile).first();
       if (again) return json({ok:true, urn:again.urn, monthTag:again.month_tag, duplicate:true});
