@@ -21,6 +21,8 @@
   .consent input { width:auto; margin-top:3px; }
   button { width:100%; margin-top:22px; padding:15px; border:0; border-radius:12px; background:#f5a400; color:#071a3a; font-size:17px; font-weight:800; cursor:pointer; }
   .small { font-size:15px; color:#071a3a; font-weight:800; line-height:1.45; text-align:center; margin-top:14px; padding:12px; background:#fff7e0; border:1px solid #f5a400; border-radius:10px; }
+  .success { display:none; background:#eefaf0; color:#123d22; border:1.5px solid #2e9e5b; padding:16px; border-radius:12px; margin-top:16px; line-height:1.55; }
+  .success .urn { font-size:20px; font-weight:900; color:#071a3a; }
   .error { display:none; background:#fff1f1; color:#9b111e; border:1px solid #f0b4b8; padding:11px; border-radius:10px; margin-top:14px; }
   .tagline { display:inline-block; background:#071a3a; color:#ffd34d; font-weight:800; font-size:16px; letter-spacing:.02em; padding:8px 14px; border-radius:999px; margin:2px 0 16px; }
   .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 6px; }
@@ -104,8 +106,9 @@
       <label class="consent"><input id="consent" type="checkbox" required><span>I authorize Global Career Mentor to contact me by phone and WhatsApp for counseling.</span></label>
 
       <div class="error" id="error"></div>
+      <div class="success" id="success"></div>
       <button type="submit">Submit via WhatsApp</button>
-      <div class="small">Press Send on WhatsApp to register your inquiry for counseling.</div>
+      <div class="small">Press Send on WhatsApp to register your inquiry and receive your unique registration number.</div>
     </form>
   </section>
 </main>
@@ -118,7 +121,7 @@
   const form = document.getElementById('leadForm');
   const errorBox = document.getElementById('error');
 
-  form.addEventListener('submit', function (event) {
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
     const name = document.getElementById('name').value.trim();
     let mobile = document.getElementById('mobile').value.replace(/\D/g, '');
@@ -175,8 +178,32 @@
       '',
       '*Consent:* Yes, you may call and WhatsApp me.'
     ];
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = 'Registering your inquiry...';
+    let registration;
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: {'content-type':'application/json'},
+        body: JSON.stringify({name, mobile, city, state, status, educationYear, age, height, weight, program, source, medium, campaign})
+      });
+      registration = await response.json();
+      if (!response.ok || !registration.ok) throw new Error(registration.error || 'Registration failed.');
+    } catch (err) {
+      errorBox.textContent = 'Your inquiry could not be registered yet. Please try again in a moment.';
+      errorBox.style.display = 'block';
+      button.disabled = false;
+      button.textContent = 'Submit via WhatsApp';
+      return;
+    }
+    lines.splice(2, 0, '*Unique Registration Number:* ' + registration.urn, '');
     const url = 'https://wa.me/919250916915?text=' + encodeURIComponent(lines.join('\n'));
-    window.location.href = url;
+    const success = document.getElementById('success');
+    success.innerHTML = '<strong>Congratulations, ' + name + '!</strong><br>Your inquiry has been registered successfully.<br><span class="urn">' + registration.urn + '</span><br>Please save your Unique Registration Number for all future communication. A dedicated Mentor will connect with you within the next 24 working hours.<br><strong>Best Wishes - FLY HIGH</strong><br>Global Career Mentor<br><br><a href="' + url + '" style="display:block;text-align:center;background:#1faa55;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:10px;">Continue to WhatsApp</a>';
+    success.style.display = 'block';
+    button.style.display = 'none';
+    success.scrollIntoView({behavior:'smooth', block:'center'});
   });
 </script>
 </body>
