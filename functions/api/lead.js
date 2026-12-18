@@ -15,7 +15,7 @@ async function sendWhatsAppAcknowledgment(env, lead, urn) {
 
 async function sendWhatsAppLeadAlert(env, lead, urn) {
   if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.ADMIN_WHATSAPP_NUMBER) return {sent:false};
-  const ist=new Date(Date.now()+(5.5*60*60*1000)); const stamp=ist.toISOString().replace('T',' ').slice(0,16)+' IST'; const values=[stamp,urn,lead.name,lead.mobile,`${lead.city}, ${lead.state}`,`${lead.status}, ${lead.educationYear}`,lead.age,`${lead.height} / ${lead.weight}`,lead.program,`${lead.source} / ${lead.medium}`];
+  const ist=new Date(Date.now()+(5.5*60*60*1000)); const stamp=ist.toUTCString().slice(5,22)+' IST'; const values=[stamp,urn,lead.name,lead.mobile,lead.city,lead.state,lead.status,`${lead.status} ${lead.educationYear}`,lead.age,lead.height,lead.weight,lead.program,`${lead.source} / ${lead.medium}`];
   const res=await fetch(`https://graph.facebook.com/v21.0/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`,{method:'POST',headers:{'authorization':`Bearer ${env.WHATSAPP_TOKEN}`,'content-type':'application/json'},body:JSON.stringify({messaging_product:'whatsapp',to:String(env.ADMIN_WHATSAPP_NUMBER).replace(/\D/g,''),type:'template',template:{name:env.WHATSAPP_ALERT_TEMPLATE_NAME||'gcm_new_lead_alert',language:{code:env.WHATSAPP_TEMPLATE_LANGUAGE||'en'},components:[{type:'body',parameters:values.map(text=>({type:'text',text:String(text)}))}]}})});
   return {sent:res.ok,status:res.status};
 }
