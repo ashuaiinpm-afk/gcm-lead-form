@@ -38,7 +38,7 @@
     <div class="brand">Global Career Mentor</div>
     <div class="tagline">Guiding You to Global Opportunities</div>
     <h1>Build Your Career in India or Abroad with Hospitality Management</h1>
-    <p>Are you planning to study Hotel Management or Hospitality Management after Class 12 or graduation? Fill in this short form, and our Mentor team will contact you for counselling and assist you in choosing the best placement program to suit your profile.</p>
+    <p>Are you planning to study Hotel Management or Hospitality Management after Class 12 or graduation? Complete this short form, and our Mentor team will contact you for counseling and help you choose the placement program best suited to your profile.</p>
     <form id="leadForm" novalidate>
       <label>Which program are you interested in?</label>
       <label class="choice"><input type="radio" name="program" value="A - Guaranteed International Placement Program (GIPP)" required><span><strong>A. Guaranteed International Placement Program (GIPP)</strong><br><span class="program-note">For placement abroad</span></span></label>
@@ -49,12 +49,12 @@
         <figure><img src="images/cruise-line.jpg" alt="Cruise Line"><figcaption>Cruise Line</figcaption></figure>
         <figure><img src="images/fine-dining.jpg" alt="Fine Dining"><figcaption>Fine Dining</figcaption></figure>
         <figure><img src="images/qsr.jpg" alt="QSR"><figcaption>QSR</figcaption></figure>
-        <figure><img src="images/high-end-retail.jpg" alt="High End Retail"><figcaption>High End Retail</figcaption></figure>
+        <figure><img src="images/high-end-retail.jpg" alt="Luxury Retail"><figcaption>Luxury Retail</figcaption></figure>
       </div>
       <label for="name">Full Name</label>
       <input type="text" id="name" name="name" autocomplete="name" required placeholder="Name as per 10th marksheet">
 
-      <label for="mobile">Mobile / WhatsApp number</label>
+      <label for="mobile">Mobile / WhatsApp Number</label>
       <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="10-digit mobile number">
 
       <div class="row">
@@ -71,11 +71,11 @@
       <label for="status">What is your current status?</label>
       <select id="status" name="status" required>
         <option value="">Select one</option>
-        <option>12th appearing</option>
-        <option>12th pass</option>
+        <option>12th Appearing</option>
+        <option>12th Pass</option>
         <option>Graduate</option>
         <option>Postgraduate</option>
-        <option>Working professional</option>
+        <option>Working Professional</option>
       </select>
 
       <div class="row">
@@ -91,21 +91,21 @@
 
       <div class="row">
         <div>
-          <label for="height">Approx Height</label>
+          <label for="height">Height</label>
           <input type="text" id="height" name="height" autocomplete="off" required placeholder="Enter approx height">
         </div>
         <div>
-          <label for="weight">Approx Weight</label>
+          <label for="weight">Weight</label>
           <input type="text" id="weight" name="weight" autocomplete="off" required placeholder="Enter approx weight">
         </div>
       </div>
 
 
-      <label class="consent"><input id="consent" type="checkbox" required><span>I give Global Career Mentor permission to contact me by call and WhatsApp for counselling.</span></label>
+      <label class="consent"><input id="consent" type="checkbox" required><span>I authorize Global Career Mentor to contact me by phone and WhatsApp for counseling.</span></label>
 
       <div class="error" id="error"></div>
-      <button type="submit">Send Form on WhatsApp</button>
-      <div class="small">After you submit, WhatsApp will open. Please press Send there so your enquiry reaches us.</div>
+      <button type="submit">Submit via WhatsApp</button>
+      <div class="small">After you submit, WhatsApp will open with your details. Please press Send there to complete your enquiry.</div>
     </form>
   </section>
 </main>
@@ -140,8 +140,8 @@
     else if (!status) error = 'Please select your current status.';
     else if (!/^(19|20)\d{2}$/.test(educationYear)) error = 'Please enter the correct year of your last education, in YYYY format.';
     else if (!/^\d{1,2}$/.test(age) || Number(age) < 15 || Number(age) > 60) error = 'Please enter your correct age.';
-    else if (!height) error = 'Please enter your Approx Height.';
-    else if (!weight) error = 'Please enter your Approx Weight.';
+    else if (!height) error = 'Please enter your approximate height.';
+    else if (!weight) error = 'Please enter your approximate weight.';
     else if (!program) error = 'Please select a program.';
     else if (!consent) error = 'Please tick the contact permission box.';
 
