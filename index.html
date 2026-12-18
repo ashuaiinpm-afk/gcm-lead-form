@@ -200,7 +200,7 @@
     lines.splice(2, 0, '*Unique Registration Number:* ' + registration.urn, '');
     const url = 'https://wa.me/919250916915?text=' + encodeURIComponent(lines.join('\n'));
     const success = document.getElementById('success');
-    success.innerHTML = '<strong>Congratulations, ' + name + '!</strong><br>Your inquiry has been registered successfully.<br><span class="urn">' + registration.urn + '</span><br>Please save your Unique Registration Number for all future communication. ' + (registration.whatsappSent ? 'Your acknowledgment has also been sent on WhatsApp. ' : '') + 'A dedicated Mentor will connect with you within the next 24 working hours.<br><strong>Best Wishes - FLY HIGH</strong><br>Global Career Mentor';
+    success.innerHTML = '<strong>Congratulations, ' + name + '!</strong><br><br>Your inquiry has been registered successfully. Your Unique Registration Number is <strong>' + registration.urn + '</strong>. Please save this number for all future communication. ' + (registration.whatsappSent ? 'Your acknowledgment has also been sent on WhatsApp. ' : '') + 'A dedicated Mentor will connect with you within the next 24 working hours.<br><br><strong>Best Wishes - FLY HIGH,</strong><br>Global Career Mentor.';
     success.style.display = 'block';
     button.style.display = 'none';
     success.scrollIntoView({behavior:'smooth', block:'center'});
