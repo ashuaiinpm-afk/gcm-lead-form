@@ -186,7 +186,7 @@
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: {'content-type':'application/json'},
-        body: JSON.stringify({name, mobile, city, state, status, educationYear, age, height, weight, program, source, medium, campaign})
+        body: JSON.stringify({name, mobile, city, state, status, educationYear, age, height, weight, program, source, medium, campaign, consent})
       });
       registration = await response.json();
       if (!response.ok || !registration.ok) throw new Error(registration.error || 'Registration failed.');
