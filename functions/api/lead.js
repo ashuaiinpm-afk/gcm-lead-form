@@ -22,7 +22,7 @@ async function sendWhatsAppLeadAlert(env, lead, urn) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  const json = (obj, status=200) => new Response(JSON.stringify(obj), {status, headers:{'content-type':'application/json'}});
+  const json = (obj, status=200) => new Response(JSON.stringify(obj), {status, headers:{'content-type':'application/json','access-control-allow-origin':'https://global-career-mentor.pages.dev'}});
   if (!env.DB) return json({ok:false,error:'Registration system is not connected yet.'},503);
   let d;
   try { d = await request.json(); } catch { return json({ok:false,error:'Invalid request.'},400); }
@@ -69,3 +69,5 @@ export async function onRequestPost(context) {
   }
   return json({ok:false,error:'Registration could not be completed. Please try again.'},500);
 }
+
+export async function onRequestOptions(){return new Response(null,{headers:{'access-control-allow-origin':'https://global-career-mentor.pages.dev','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type'}});}
