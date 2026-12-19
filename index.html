@@ -60,14 +60,7 @@
       <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="10-digit mobile number">
 
       <div class="row">
-        <div>
-          <label for="city">City</label>
-          <input type="text" id="city" name="city" autocomplete="address-level2" required placeholder="Your city">
-        </div>
-        <div>
-          <label for="state">State</label>
-          <select id="state" required><option value="">Select state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select>
-        </div>
+        <div><label for="state">State</label><select id="state" required><option value="">Select state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div><div><label for="city">City</label><select id="city" required><option value="">Select state first</option></select><input type="text" id="cityOther" placeholder="Type your city" style="display:none;margin-top:8px"></div>
       </div>
 
       <label for="status">What is your current status?</label>
@@ -126,7 +119,7 @@
     const name = document.getElementById('name').value.trim();
     let mobile = document.getElementById('mobile').value.replace(/\D/g, '');
     if (mobile.length === 12 && mobile.startsWith('91')) mobile = mobile.slice(2);
-    const city = document.getElementById('city').value.trim();
+    let city = document.getElementById('city').value.trim(); if(city=='Other') city=document.getElementById('cityOther').value.trim();
     const state = document.getElementById('state').value.trim();
     const status = document.getElementById('status').value;
     const educationYear = document.getElementById('educationYear').value.trim();
@@ -206,5 +199,9 @@
     success.scrollIntoView({behavior:'smooth', block:'center'});
   });
 </script>
-</body>
+<script>const CITYMAP={"Uttar Pradesh": ["Lucknow", "Kanpur", "Agra", "Varanasi", "Prayagraj", "Meerut", "Ghaziabad", "Noida", "Gorakhpur", "Bareilly", "Aligarh", "Moradabad", "Saharanpur", "Jhansi", "Ayodhya", "Hardoi"], "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga", "Purnia", "Ara", "Begusarai", "Katihar", "Munger"], "Delhi": ["New Delhi", "Delhi", "Dwarka", "Rohini", "Saket", "Laxmi Nagar", "Karol Bagh"], "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Thane", "Kolhapur", "Solapur", "Amravati", "Nanded"], "West Bengal": ["Kolkata", "Howrah", "Durgapur", "Asansol", "Siliguri", "Bardhaman", "Malda", "Kharagpur"], "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Satna", "Ratlam"], "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner", "Alwar", "Bharatpur"], "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Gandhinagar", "Anand"], "Karnataka": ["Bengaluru", "Mysuru", "Hubballi", "Mangaluru", "Belagavi", "Davanagere", "Ballari"], "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli", "Vellore"], "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Khammam", "Karimnagar"], "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Tirupati", "Rajahmundry"], "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda", "Mohali"], "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Karnal", "Hisar", "Rohtak"], "Uttarakhand": ["Dehradun", "Haridwar", "Haldwani", "Roorkee", "Kashipur", "Rudrapur"], "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Hazaribagh"], "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg"], "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Brahmapur", "Sambalpur", "Puri"], "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Kollam", "Palakkad"], "Assam": ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Nagaon", "Tezpur"], "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Solan", "Kullu"], "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramulla"], "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa"], "Chandigarh": ["Chandigarh"], "Puducherry": ["Puducherry", "Karaikal", "Mahe", "Yanam"], "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Pasighat"], "Manipur": ["Imphal", "Thoubal", "Bishnupur"], "Meghalaya": ["Shillong", "Tura", "Jowai"], "Mizoram": ["Aizawl", "Lunglei", "Champhai"], "Nagaland": ["Kohima", "Dimapur", "Mokokchung"], "Tripura": ["Agartala", "Udaipur", "Dharmanagar"], "Sikkim": ["Gangtok", "Namchi", "Gyalshing"], "Ladakh": ["Leh", "Kargil"], "Andaman and Nicobar Islands": ["Port Blair"], "Lakshadweep": ["Kavaratti", "Agatti"], "Dadra and Nagar Haveli and Daman and Diu": ["Silvassa", "Daman", "Diu"]};
+const _s=document.getElementById('state'),_c=document.getElementById('city'),_o=document.getElementById('cityOther');
+_s.addEventListener('change',()=>{_c.innerHTML='<option value="">Select city</option>'+(CITYMAP[_s.value]||[]).map(x=>'<option>'+x+'</option>').join('')+'<option value="Other">Other</option>';_o.style.display='none';_o.value='';});
+_c.addEventListener('change',()=>{_o.style.display=_c.value=='Other'?'block':'none';});
+</script></body>
 </html>
