@@ -206,22 +206,23 @@ _c.addEventListener('change',()=>{_o.style.display=_c.value=='Other'?'block':'no
 </script><style>.bad{border:2.5px solid #d40000!important;box-shadow:0 0 0 3px #d4000033!important}</style><script>
 document.querySelectorAll('form').forEach(f=>{
  f.setAttribute('novalidate','');
- f.addEventListener('submit',()=>{
+ f.addEventListener('submit',e=>{
   let first=null;
   f.querySelectorAll('[required]').forEach(el=>{
    let bad=false;const v=(el.value||'').trim();
    if(el.type=='checkbox') bad=!el.checked;
    else if(el.type=='radio') bad=!f.querySelector('input[name="'+el.name+'"]:checked');
    else if(!v) bad=true;
+   else if(/name/i.test(el.id)) bad=v.length<3;
    else if(/mobile/i.test(el.id)) bad=!/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''));
    else if(/year/i.test(el.id)) bad=!/^(19|20)\d{2}$/.test(v);
    else if(/age/i.test(el.id)) bad=!(+v>=15&&+v<=60);
-   el.classList.toggle('bad',bad);
+   el.classList.toggle('bad',bad);const lab=el.closest('label');if(lab&&(el.type=='checkbox'||el.type=='radio'))lab.classList.toggle('bad',bad);
    if(bad&&!first)first=el;
   });
-  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>first.focus(),350);}
+  if(first){e.preventDefault();e.stopImmediatePropagation();first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>first.focus(),350);}
  },true);
- f.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>el.classList.remove('bad')));
+ f.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{const v=(el.value||'').trim();let ok=!!v;if(/mobile/i.test(el.id))ok=/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''));else if(/name/i.test(el.id))ok=v.length>=3;else if(/year/i.test(el.id))ok=/^(19|20)\d{2}$/.test(v);else if(/age/i.test(el.id))ok=(+v>=15&&+v<=60);if(ok)el.classList.remove('bad');}));
  f.querySelectorAll('select,input[type=checkbox],input[type=radio]').forEach(el=>el.addEventListener('change',()=>el.classList.remove('bad')));
 });
 </script></body>
