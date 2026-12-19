@@ -203,5 +203,26 @@
 const _s=document.getElementById('state'),_c=document.getElementById('city'),_o=document.getElementById('cityOther');
 _s.addEventListener('change',async()=>{_c.innerHTML='<option value="">Loading cities...</option>';_o.style.display='none';_o.required=false;_o.value='';try{const r=await fetch('cities/'+STATECODE[_s.value]+'.json');const list=await r.json();_c.innerHTML='<option value="">Select city</option>'+list.map(x=>'<option>'+x+'</option>').join('')+'<option value="Other">Other</option>';}catch{_c.innerHTML='<option value="Other">Other</option>';}});
 _c.addEventListener('change',()=>{_o.style.display=_c.value=='Other'?'block':'none';_o.required=_c.value=='Other';});
+</script><style>.bad{border:2.5px solid #d40000!important;box-shadow:0 0 0 3px #d4000033!important}</style><script>
+document.querySelectorAll('form').forEach(f=>{
+ f.setAttribute('novalidate','');
+ f.addEventListener('submit',()=>{
+  let first=null;
+  f.querySelectorAll('[required]').forEach(el=>{
+   let bad=false;const v=(el.value||'').trim();
+   if(el.type=='checkbox') bad=!el.checked;
+   else if(el.type=='radio') bad=!f.querySelector('input[name="'+el.name+'"]:checked');
+   else if(!v) bad=true;
+   else if(/mobile/i.test(el.id)) bad=!/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''));
+   else if(/year/i.test(el.id)) bad=!/^(19|20)\d{2}$/.test(v);
+   else if(/age/i.test(el.id)) bad=!(+v>=15&&+v<=60);
+   el.classList.toggle('bad',bad);
+   if(bad&&!first)first=el;
+  });
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>first.focus(),350);}
+ },true);
+ f.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>el.classList.remove('bad')));
+ f.querySelectorAll('select,input[type=checkbox],input[type=radio]').forEach(el=>el.addEventListener('change',()=>el.classList.remove('bad')));
+});
 </script></body>
 </html>
