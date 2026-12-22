@@ -225,5 +225,8 @@ document.querySelectorAll('form').forEach(f=>{
  f.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{const v=(el.value||'').trim();let ok=!!v;if(/mobile/i.test(el.id))ok=/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''));else if(/name/i.test(el.id))ok=v.length>=3;else if(/year/i.test(el.id))ok=/^(19|20)\d{2}$/.test(v);else if(/age/i.test(el.id))ok=(+v>=15&&+v<=60);if(ok)el.classList.remove('bad');}));
  f.querySelectorAll('select,input[type=checkbox],input[type=radio]').forEach(el=>el.addEventListener('change',()=>el.classList.remove('bad')));
 });
-</script></body>
+</script><script>
+(function(){try{var p=new URLSearchParams(location.search);fetch('/api/visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:location.pathname,source:p.get('utm_source')||(document.referrer?'referral':'direct'),medium:p.get('utm_medium')||'',campaign:p.get('utm_campaign')||'',referrer:document.referrer||''})}).catch(function(){});}catch(e){}})();
+</script>
+</body>
 </html>
